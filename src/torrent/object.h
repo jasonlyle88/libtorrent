@@ -175,6 +175,11 @@ public:
 
   template <typename T> value_type&        get_key_value(const T& k)        { return get_key(k).as_value(); }
   template <typename T> const value_type&  get_key_value(const T& k) const  { return get_key(k).as_value(); }
+  value_type          get_key_value_or_zero(const key_type& k) const {
+    check_throw(TYPE_MAP);
+    auto itr = _map().find(k);
+    return check(itr, TYPE_VALUE) ? itr->second._value() : 0;
+  }
   template <typename T> string_type&       get_key_string(const T& k)       { return get_key(k).as_string(); }
   template <typename T> const string_type& get_key_string(const T& k) const { return get_key(k).as_string(); }
   template <typename T> list_type&         get_key_list(const T& k)         { return get_key(k).as_list(); }
